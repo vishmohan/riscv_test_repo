@@ -1,0 +1,1 @@
+ spike -l --log-commits  --pc=0x80000000 --isa=rv32gcv_zba_zbb_zbs_svinval test_rv32_load_paging.elf 2> spike.log 

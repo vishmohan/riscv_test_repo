@@ -42,7 +42,7 @@ def getargs():
                          #leaf_pte
                          'leaf_pte=', 'leaf_level=', 'pte_type=',
                          #nonleaf_pte
-                         'nonleaf_pte='
+                         'nonleaf_pte=',
                          #debug messages
                          'verbose'
                          ]
@@ -157,7 +157,7 @@ def main():
         print(hex(make_leaf_pte(leaf_pte)))
 
     if nonleaf_pte:
-        print(make_nonleaf_pte(nonleaf_pte))
+        print(hex(make_nonleaf_pte(nonleaf_pte)))
 
 
 if __name__ == "__main__":
