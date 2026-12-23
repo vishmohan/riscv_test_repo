@@ -1,0 +1,8 @@
+timeout 1s qemu-system-riscv32 \
+  -machine virt \
+  -cpu rv32,v=true,zba=true,zbb=true,zbs=true,svinval=true \
+  -nographic \
+  -bios none \
+  -kernel test_rv32_4m_iside_paging.elf \
+  -d in_asm,mmu,int \
+  -D qemu.log
