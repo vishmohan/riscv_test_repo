@@ -64,10 +64,8 @@ core   0: 0x80000068 (0x003f0f13) addi    t5, t5, 3
 core   0: 3 0x80000068 (0x003f0f13) x30 0x00080003
 core   0: 0x8000006c (0x01eeeeb3) or      t4, t4, t5
 core   0: 3 0x8000006c (0x01eeeeb3) x29 0x83c80003
-
 core   0: 0x80000070 (0x180e9073) csrw    satp, t4
-core   0: 3 0x80000070 (0x180e9073) c384_satp 0x83c80003  <---- SATP WRITE
-
+core   0: 3 0x80000070 (0x180e9073) c384_satp 0x83c80003
 core   0: 0x80000074 (0x00001eb7) lui     t4, 0x1
 core   0: 3 0x80000074 (0x00001eb7) x29 0x00001000
 core   0: 0x80000078 (0x296e9e93) bseti   t4, t4, 22
@@ -81,14 +79,14 @@ core   0: 3 0x80000084 (0x28b29293) x5  0x00000800
 core   0: 0x80000088 (0x30029073) csrw    mstatus, t0
 core   0: 3 0x80000088 (0x30029073) c768_mstatus 0x00000800
 core   0: 0x8000008c (0x341e9073) csrw    mepc, t4
-core   0: 3 0x8000008c (0x341e9073) c833_mepc 0x00401000 <--- MEPC = 0x00401000
-
-core   0: 0x80000090 (0x30200073) mret ----> SWITCH TO SUPERVSIOR MODE - SV32 PAGING ENABLED IN S MODE
+core   0: 3 0x8000008c (0x341e9073) c833_mepc 0x00401000
+core   0: 0x80000090 (0x30200073) mret
 core   0: 3 0x80000090 (0x30200073) c768_mstatus 0x00000080 c784_mstatush 0x00000000
-
-core   0: PTW va=0x401000 level=1 pte_paddr=0x80003004 pte=0x200000cf <--- PTE READ 
-core   0: PTW va=0x401002 level=1 pte_paddr=0x80003004 pte=0x200000cf <--- PTE READ
-core   0: 0x00401000 (0x00000073) ecall <---- OPCODE FROM PA 0x80001000
+core   0: PTW va=0x401000 level=1 pte_paddr=0x80003004 pte=0x200000cf
+[WALK] VA: 0x401000 -> PA: 0x80001000 (virt=0)
+core   0: PTW va=0x401002 level=1 pte_paddr=0x80003004 pte=0x200000cf
+[WALK] VA: 0x401002 -> PA: 0x80001002 (virt=0)
+core   0: 0x00401000 (0x00000073) ecall
 core   0: exception trap_supervisor_ecall, epc 0x00401000
 core   0: >>>>  _handler
 core   0: 0x800000c0 (0x0140006f) j       pc + 0x14

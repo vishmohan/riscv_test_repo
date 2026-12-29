@@ -1,6 +1,11 @@
     #========================================================
-    #testname: test_rv32_4m_iside_paging.s
-    #Demonstrates an iside tablewalk with a superpage
+    #testname: test_sv32_load_paging.s
+    #Demonstrates an dside tablewalk with a 4k page
+    #-----------------------------
+    #instruction    va        pa
+    #-----------------------------
+    #load      0x01002000    0x80002000
+    #store     0x01002000    0x80002000
     #=========================================================
     .option norvc
 
@@ -117,6 +122,13 @@
 
     #located at 0x80001000
     .section .scode, "ax"
+        #do a store to pa = 0x80002000 
+        bseti t5, zero, 13 #t5 = 0x2000
+        bseti t5, t5, 24   #t5 = 0x1002000        
+        li    t6, 0xa5a5a5a5
+        sw    t6, (t5)     #mem 0x1002000 contains 0xa5a5a5a5
+        lw    t2, (t5)     #load mem 0x1002000 t2 must be 0xa5a5a5a5 
+        bne   t2, t6, test_fail #fail if t2 != t6
         ecall
 
     #located at 0x80002000
@@ -126,14 +138,28 @@
         .endr
 
 
-    #located at 0x80003000
+    #root pagetable located at 0x80003000
     .section .pt_l1, "aw"
         .set i,   0
         .rept 1024 
             .if i==1
                 .word   0x200000cf #v=1, r=1, w=1, x=1, u=0, ppn=0x80000000 
+            .elseif i==4
+                .word   0x20001001 #v=1, nonleaf entry, ppn = 0x80004000
             .else
                 .word 0
+            .endif
+            .set i, i+1
+        .endr
+
+    #level0 pagetable located at 0x80004000
+    .section .pt_l0, "aw"
+        .set i, 0
+        .rept 1024
+            .if i==2
+                .word 0x200008cf #v=1, r=1, w=1, x=1, u=0, ppn=0x80002000
+            .else
+                .word 0  #mark all other leaf pages invalid
             .endif
             .set i, i+1
         .endr
