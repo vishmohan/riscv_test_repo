@@ -11,6 +11,10 @@
 #    - construct a leaf pte entry given the pa
 #4. make_nonleaf_pte
 #    - construct a non leaf pte entry given the pa
+
+#Example:
+#helper.py --nonleaf_pte 0x80004000 [non leaf pte pointing to the address provided]
+#helper.py --leaf_pte 0x80002000 --leaf_level 1 --pte_type sv39 [leaf entry for a 2M page]
 #=================================
 import getopt
 import sys
@@ -29,7 +33,8 @@ default_pte_positions = {'v': 0, 'r': 1, 'w': 2, 'x': 3, 'u': 4, 'g': 5, 'a': 6,
 #if sv32 then levels = 2 (l1, l0), vpnbits = 10, leaflevel = l1 if 4m else l0
 #other paging modes to be added - no change required to split_va routine
 mode_config = {
-        "sv32": {"levels": 2, "vpnbits": 10, "pagesize": {"4k": 0, "4m": 1} }
+        "sv32": {"levels": 2, "vpnbits": 10, "pagesize": {"4k": 0, "4m": 1}}, 
+        "sv39": {"levels": 3, "vpnbits":  9, "pagesize": {"4k": 0, "2m": 1, "1g": 2}},
 }
 
 def getargs():
