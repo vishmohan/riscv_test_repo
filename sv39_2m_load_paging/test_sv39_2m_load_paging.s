@@ -1,6 +1,7 @@
     #========================================================
-    #testname: test_sv39_1g_iside_paging.s
+    #testname: test_sv39_2m_load_paging.s
     #Demonstrates an iside tablewalk with a 1G page
+    #Demonstrates a  dside tablewalk with a 2M page
     #------------------------------------
     #instruction    va[63:0]                pa
     #-------------------------------------
@@ -174,7 +175,7 @@
         .set i,   0
         .rept 512
             .if i==1
-                .dword 0x200000cf   #v=1, r=1, w=1, x=1, u=0, ppn=0x80002000
+                .dword 0x200000cf   #v=1, r=1, w=1, x=1, u=0, ppn=0x80000000
             .else
                 .dword 0
             .endif
