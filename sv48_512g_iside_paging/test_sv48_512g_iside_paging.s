@@ -1,6 +1,6 @@
     #========================================================
     #testname: test_sv48_512g_iside_paging.s
-    #Demonstrates an iside tablewalk with a 1G page
+    #Demonstrates an iside tablewalk with a 512G page
     #------------------------------------
     #instruction    va[63:0]                pa
     #-------------------------------------

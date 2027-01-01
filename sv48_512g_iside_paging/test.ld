@@ -18,9 +18,7 @@ SECTIONS {
   . = 0x80002000;       
   .data : { *(.data) }   :data_seg
   . = 0x80003000;       
-  .pt_l2 : { *(.pt_l2) } :pt_seg
-  . = 0x80004000;       
-  .pt_l1 : { *(.pt_l1) } :pt_seg
+  .pt_l3 : { *(.pt_l3) } :pt_seg
   .tohost : {*(.tohost)} :pt_seg
   .fromhost : {*(.fromhost)} :pt_seg
   . = ALIGN(0x1000);
